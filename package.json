@@ -1,0 +1,13 @@
+{
+  "name": "royal21-online",
+  "version": "1.0.0",
+  "description": "Royal 21 Online Multiplayer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
