@@ -54,10 +54,16 @@ function handValue(hand) {
   return total;
 }
 
-function isBlackjack(hand) {
-  return hand.length === 2 && handValue(hand) === 21;
+function createHandState(hand = []) {
+  return {
+    cards: hand,
+    bet: 0,
+    status: 'playing',
+    doubled: false,
+    fromSplit: false,
+    result: ''
+  };
 }
-
 function getRoom(code) {
   return rooms[code];
 }
