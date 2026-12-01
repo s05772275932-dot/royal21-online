@@ -75,7 +75,8 @@ function publicRoom(room) {
     bet: p.bet,
     hand: p.hand,
     status: p.status,
-    isHost: id === room.host
+result: p.result,
+isHost: id === room.host
   })).sort((a, b) => b.chips - a.chips);
 
   return {
@@ -99,9 +100,10 @@ function dealerLine(room, message) {
 }
 
 function activePlayers(room) {
-  return Object.values(room.players).filter(p => p.status !== 'left');
+  return Object.values(room.players).filter(
+    p => p.status === 'betting' || p.status === 'ready'
+  );
 }
-
 function startPlaying(room) {
   room.deck = makeDeck();
   room.dealer = [room.deck.pop(), room.deck.pop()];
