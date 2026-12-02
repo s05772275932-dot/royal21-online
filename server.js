@@ -57,7 +57,11 @@ function handValue(hand) {
 
   return total;
 }
-
+function isBlackjack(hand) {
+  return Array.isArray(hand) &&
+    hand.length === 2 &&
+    handValue(hand) === 21;
+}
 function createHandState(hand = []) {
   return {
     cards: hand,
