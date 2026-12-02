@@ -381,7 +381,7 @@ io.on('connection', socket => {
 
     if (total > 21) {
       p.status = 'busted';
-      dealerLine(room, ${p.name} 爆牌了！);
+      dealerLine(room, `${p.name} 爆牌了！`);
       nextTurn(room);
     } else if (total === 21) {
       p.status = 'stood';
