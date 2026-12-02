@@ -112,12 +112,6 @@ function broadcast(room) {
   }
 }
 
-function broadcast(room) {
-
-    io.to(id).emit('roomUpdate', publicRoom(room, id));
-  }
-}
-
 function dealerLine(room, message) {
   room.message = message;
 }
