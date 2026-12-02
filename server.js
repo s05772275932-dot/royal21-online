@@ -311,7 +311,7 @@ io.on('connection', socket => {
     socket.data.roomCode = code;
 
     callback?.({ ok: true, code });
-    dealerLine(room, ${name} 貴賓，歡迎加入皇家賭場！);
+    dealerLine(room, `${name} 貴賓，歡迎加入皇家賭場！`);
     broadcast(room);
   });
 
