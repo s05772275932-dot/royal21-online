@@ -385,7 +385,7 @@ io.on('connection', socket => {
       nextTurn(room);
     } else if (total === 21) {
       p.status = 'stood';
-      dealerLine(room, ${p.name} 已達 21 點！);
+      dealerLine(room, `${p.name} 已達 21 點！`);
       nextTurn(room);
     } else {
       dealerLine(room, ${p.name} 要牌成功，請繼續選擇。);
