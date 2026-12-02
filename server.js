@@ -364,7 +364,7 @@ io.on('connection', socket => {
       for (const player of players) player.status = 'playing';
       startPlaying(room);
     } else {
-      dealerLine(room, ${p.name} 已完成下注，等待其他貴賓。);
+     dealerLine(room, `${p.name} 已完成下注，等待其他貴賓。`);
       broadcast(room);
     }
   });
