@@ -41,7 +41,11 @@ function cardValue(card) {
   if (['J', 'Q', 'K'].includes(card.rank)) return 10;
   return Number(card.rank);
 }
-
+function isBlackjack(hand) {
+  return Array.isArray(hand) &&
+    hand.length === 2 &&
+    handValue(hand) === 21;
+}
 function handValue(hand) {
   let total = hand.reduce((sum, card) => sum + cardValue(card), 0);
   let aces = hand.filter(card => card.rank === 'A').length;
