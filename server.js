@@ -109,7 +109,9 @@ function broadcast(room) {
 }
 
 function broadcast(room) {
-  io.to(room.code).emit('roomUpdate', publicRoom(room));
+
+    io.to(id).emit('roomUpdate', publicRoom(room, id));
+  }
 }
 
 function dealerLine(room, message) {
@@ -388,7 +390,7 @@ io.on('connection', socket => {
       dealerLine(room, `${p.name} 已達 21 點！`);
       nextTurn(room);
     } else {
-      dealerLine(room, ${p.name} 要牌成功，請繼續選擇。);
+      dealerLine(room, `${p.name} 要牌成功，請繼續選擇。`);
       broadcast(room);
     }
   });
@@ -401,7 +403,7 @@ io.on('connection', socket => {
     if (room.turnOrder[room.turnIndex] !== socket.id || p.status !== 'playing') return;
 
     p.status = 'stood';
-    dealerLine(room, ${p.name} 選擇停牌。);
+    dealerLine(room, `${p.name} 選擇停牌。`);
     nextTurn(room);
   });
 
@@ -420,7 +422,7 @@ io.on('connection', socket => {
     if (handValue(p.hand) > 21) p.status = 'busted';
     else p.status = 'stood';
 
-    dealerLine(room, ${p.name} 選擇加倍！);
+    dealerLine(room, `${p.name} 選擇加倍！`);
     nextTurn(room);
   });
 
